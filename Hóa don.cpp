@@ -109,7 +109,7 @@ class Hoadon{
 		void nhap();
 		void in();
 		void sapxep();
-		int timkiem();
+		void timkiem();
 		void xuatvitri(int k);
 		double tongtien(){
 			double tong=0;
@@ -135,17 +135,21 @@ void Hoadon::sapxep(){
 		}
 	}
 }
-int Hoadon::timkiem(){
+void Hoadon::timkiem(){
 	string ten;
 	cout<<"Nhap ten mat hang can tim: ";
 	getline(cin,ten);
 	int dem=0;
 	for(int i=0;i<soloaihang;i++){
 		if(a[i].tenhang==ten){
-			return i;
-		}
+			cout<<"Tim thay mat hang\n";
+			a[i].in();
+			dem++;		}
 	}
-	return -1;
+	if(dem==0){
+		cout<<"Khong tim thay";
+	}
+	
 }
 void Hoadon::xuatvitri(int k){
 	a[k].in();
@@ -175,12 +179,6 @@ int main(){
 	hd.nhap();
 	cout<<"XUAT HOA DON"<<endl;
 	hd.in();
-	int k=hd.timkiem();
-	if(k!=-1){
-		cout<<"\nTim thay mat hang\n";
-		hd.xuatvitri(k);
-	}
-	else{ cout<<"Khong tim thay\n";
-	}
+	hd.timkiem();
 	return 0;
 }
